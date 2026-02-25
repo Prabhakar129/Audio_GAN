@@ -1,0 +1,60 @@
+# Data folders (too large for GitHub)
+data/
+!data/.gitkeep
+
+# Model checkpoints (large binary files)
+checkpoints/
+!checkpoints/.gitkeep
+
+# Cache and temporary files
+__pycache__/
+*.pyc
+*.pyo
+*.pyd
+.Python
+*.so
+
+# Logs
+logs/
+*.log
+
+# OS generated files
+.DS_Store
+.DS_Store?
+._*
+.Spotlight-V100
+.Trashes
+ehthumbs.db
+Thumbs.db
+
+# IDE files
+.vscode/
+.idea/
+*.swp
+*.swo
+*~
+
+# Jupyter Notebook
+.ipynb_checkpoints
+
+# Virtual environments
+venv/
+env/
+ENV/
+
+# Package files
+*.egg-info/
+dist/
+build/
+
+# Audio files (except examples)
+*.wav
+*.mp3
+*.flac
+!examples/*.wav
+!examples/*.mp3
+
+# Processed data
+data/processed/
+data/generated/
+!data/generated/.gitkeep

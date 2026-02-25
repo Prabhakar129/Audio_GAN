@@ -4,7 +4,11 @@ class Generator(nn.Module):
     def __init__(self, z_dim=100):
         super().__init__()
         self.model = nn.Sequential(
-            nn.ConvTranspose2d(z_dim, 256, 4, 1, 0),
+            nn.ConvTranspose2d(z_dim, 512, 4, 1, 0),
+            nn.BatchNorm2d(512),
+            nn.ReLU(),
+
+            nn.ConvTranspose2d(512, 256, 4, 2, 1),
             nn.BatchNorm2d(256),
             nn.ReLU(),
 
@@ -21,4 +25,6 @@ class Generator(nn.Module):
         )
 
     def forward(self, z):
-        return self.model(z)
+        x = self.model(z)
+        # Resize to match target dimensions (64, 63)
+        return nn.functional.interpolate(x, size=(64, 63), mode='bilinear', align_corners=False)
